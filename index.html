@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     PORTFOLIO — Version SANS JAVASCRIPT (100 % HTML + CSS)
+     ------------------------------------------------------------
+     Toutes les interactions sont réalisées en CSS pur :
+     - Menu mobile .......... lien d'ancre #menu + :target
+     - Thème clair / sombre . case à cocher + :has()
+     - Filtres de projets ... boutons radio + :has()
+     - Lien de nav actif .... section :target + :has()
+     - Barres de compétences : variable CSS --level par carte
+     - Apparition au scroll . animation-timeline: view() (CSS)
+     Aucune balise <script> dans cette page.
+     ============================================================ -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de RAMAHEFASON Heritiana Fanantenana, développeur full-stack — HTML, CSS, JavaScript, PHP, Dart & Flutter.">
+  <title>H. Fanantenana — Développeur full-stack</title>
+
+  <!-- Feuille de style principale -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Icône de l'onglet (favicon) en SVG intégré -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>HF</text></svg>">
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVIGATION ================= -->
+  <header class="header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <!-- MODIFIEZ ICI : vos initiales -->
+      <a href="#accueil" class="logo">Fanantenana<span>.</span></a>
+
+      <!-- Ici, l id menu sert de cible : le burger pointe vers #menu, le CSS :target ouvre le panneau sur mobile -->
+      <ul class="nav-links" id="menu">
+        <li><a href="#accueil" class="nav-link">Accueil</a></li>
+        <li><a href="#apropos" class="nav-link">À propos</a></li>
+        <li><a href="#competences" class="nav-link">Compétences</a></li>
+        <li><a href="#projets" class="nav-link">Projets</a></li>
+        <li><a href="#parcours" class="nav-link">Parcours</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <!-- Lien de fermeture (visible uniquement dans le menu mobile) -->
+        <li class="menu-close-item"><a href="#accueil" class="menu-close">✕ Fermer le menu</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Bouton thème clair / sombre : une case à cocher stylée en bouton -->
+        <input type="checkbox" id="themeToggle" class="sr-only theme-input">
+        <label for="themeToggle" class="icon-btn theme-btn" title="Thème clair / sombre">
+          <span class="sr-only">Changer de thème</span>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </label>
+        <!-- Bouton menu mobile (visible sur petit écran) : ouvre #menu par :target -->
+        <a href="#menu" class="icon-btn burger" title="Ouvrir le menu">
+          <span class="sr-only">Ouvrir le menu</span>
+          <span class="burger-bar"></span><span class="burger-bar"></span><span class="burger-bar"></span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= SECTION ACCUEIL / HERO ================= -->
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="badge"><span class="badge-dot"></span> Disponible pour nouvelles missions</span>
+
+          <!-- MODIFIEZ ICI : votre nom et votre métier -->
+          <h1>Bonjour, je suis <span class="gradient-text">RAMAHEFASON Heritiana Fanantenana</span></h1>
+          <h2 class="hero-role">Développeur full-stack</h2>
+          <p class="hero-desc">
+            Je conçois et développe des sites web rapides, modernes et accessibles
+            avec HTML, CSS et JavaScript. Et aussi je développe des applications mobiles natives. Mon objectif : transformer vos idées
+            en expériences digitales élégantes et performantes.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="#contact" class="btn btn-outline">Me contacter</a>
+          </div>
+
+          <!-- MODIFIEZ ICI : vos réseaux sociaux -->
+          <div class="socials">
+            <a href="https://github.com/votre-compte" target="_blank" rel="noopener" aria-label="GitHub" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/votre-compte" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </a>
+            <a href="mailto:heritianafanantenana093@gmail.com" aria-label="Email" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte profil (avatar en CSS, remplacez par une vraie photo si besoin) -->
+        <div class="hero-visual reveal">
+          <div class="avatar-card">
+            <div class="avatar">HF</div>
+            <div class="avatar-info">
+              <strong>RAMAHEFASON Heritiana Fanantenana</strong>
+              <span>Développeur Full-stack</span>
+            </div>
+            <div class="avatar-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Dart+Flutter</span><span>JAVA</span><span>C</span>
+              <span>PYTHON</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistiques (valeurs fixes, sans JavaScript) -->
+      <!-- MODIFIEZ ICI : vos chiffres -->
+      <div class="container stats reveal">
+        <div class="stat">
+          <span class="stat-number">5</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Années d'expérience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">13</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Projets réalisés</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">12</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Clients satisfaits</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">98</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Taux de satisfaction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION À PROPOS ================= -->
+    <section class="section" id="apropos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">À propos</span>
+          <h2 class="section-title">Qui suis-je ?</h2>
+          <p class="section-sub">Quelques mots pour mieux me connaître.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <img src="assets/IMG-20261024-WA7725.jpg" alt="Photo de profil de RAMAHEFASON Heritiana Fanantenana">
+            <div class="about-badge">5+ ans<br>d'expérience</div>
+          </div>
+
+          <div class="about-content reveal">
+            <!-- MODIFIEZ ICI : votre présentation -->
+            <h3>Développeur passionné, orienté résultats</h3>
+            <p>
+              Je suis développeur full-stack depuis plus de 5 ans. Je spécialise dans la
+              création d'interfaces web modernes et d'applications mobiles natives, rapides et accessibles. Mon approche
+              allie rigueur technique et sens du design pour livrer des produits qui
+              répondent aux besoins réels des utilisateurs.
+            </p>
+            <p>
+              De la maquette à la mise en ligne, je vous accompagne à chaque étape :
+              conception, développement, optimisation et maintenance.
+            </p>
+
+            <ul class="about-infos">
+              <li><strong>Nom :</strong> RAMAHEFASON Heritiana Fanantenana</li>
+              <li><strong>Email :</strong> heritianafanantenana093@gmail.com</li>
+              <li><strong>Localisation :</strong> Antananarivo, Madagascar</li>
+              <li><strong>Disponibilité :</strong> Freelance / CDI</li>
+            </ul>
+
+            <div class="hero-cta">
+              <!-- MODIFIEZ ICI : lien vers votre CV (PDF) -->
+              <a href="assets/cv.pdf" class="btn btn-primary" download>Télécharger mon CV</a>
+              <a href="#competences" class="btn btn-outline">Mes compétences</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION COMPÉTENCES ================= -->
+    <section class="section section-alt" id="competences">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Compétences</span>
+          <h2 class="section-title">Mes expertises</h2>
+          <p class="section-sub">Les technologies que je maîtrise au quotidien.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- MODIFIEZ ICI : niveau = style="--level: 95" pour 95 % -->
+          <div class="skill-card reveal" style="--level: 95">
+            <div class="skill-head"><h3>HTML5</h3><span class="skill-percent">95%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>HTML sémantique, accessibilité, SEO de base.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 92">
+            <div class="skill-head"><h3>CSS3</h3><span class="skill-percent">92%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Flexbox, Grid, animations, responsive design.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 50">
+            <div class="skill-head"><h3>JavaScript</h3><span class="skill-percent">50%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>ES6+, DOM, API, logique applicative.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 70">
+            <div class="skill-head"><h3>PHP</h3><span class="skill-percent">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Composants, hooks, gestion d'état.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 78">
+            <div class="skill-head"><h3>Dart &amp; Flutter</h3><span class="skill-percent">78%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Conception d'appliation mobile, IOS</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 80">
+            <div class="skill-head"><h3>JAVA</h3><span class="skill-percent">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Application mobile native, connecter au serveur.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 89">
+            <div class="skill-head"><h3>C</h3><span class="skill-percent">89%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Logique applicative, composants.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 82">
+            <div class="skill-head"><h3>PYTHON</h3><span class="skill-percent">82%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Conception logiciel, logique systéme</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 85">
+            <div class="skill-head"><h3>Git &amp; GitHub</h3><span class="skill-percent">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Versionnage, branches, collaboration.</p>
+          </div>
+          <div class="skill-card reveal" style="--level: 45">
+            <div class="skill-head"><h3>UI / UX Design</h3><span class="skill-percent">45%</span></div>
+            <div class="skill-bar"><div class="skill-fill"></div></div>
+            <p>Figma, maquettes, prototypes, design system.</p>
+          </div>
+        </div>
+
+        <div class="tools reveal">
+          <span>Autres outils :</span>
+          <span class="tool">VS Code</span><span class="tool">Figma</span><span class="tool">npm</span>
+          <span class="tool">Vite</span><span class="tool">Tailwind CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION PROJETS ================= -->
+    <section class="section" id="projets">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Portfolio</span>
+          <h2 class="section-title">Mes projets récents</h2>
+          <p class="section-sub">Une sélection de réalisations dont je suis fier.</p>
+        </div>
+
+        <!-- Filtres SANS JavaScript : 4 boutons radio + :has()
+             (placés AVANT les filtres et la grille pour que ~ fonctionne) -->
+        <input type="radio" name="filtre" id="filter-all" class="sr-only filtre" checked>
+        <input type="radio" name="filtre" id="filter-web" class="sr-only filtre">
+        <input type="radio" name="filtre" id="filter-app" class="sr-only filtre">
+        <input type="radio" name="filtre" id="filter-ui" class="sr-only filtre">
+
+        <fieldset class="filters reveal">
+          <legend class="sr-only">Filtrer les projets</legend>
+          <label for="filter-all" class="filter-btn">Tous</label>
+          <label for="filter-web" class="filter-btn">Sites web</label>
+          <label for="filter-app" class="filter-btn">Applications</label>
+          <label for="filter-ui" class="filter-btn">UI / UX</label>
+        </fieldset>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- MODIFIEZ ICI : vos projets (titre, description, technologies, liens) -->
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb thumb-1"><span>Site vitrine</span></div>
+            <div class="project-body">
+              <h3>Site vitrine pour une boutique locale</h3>
+              <p>Site responsive avec catalogue, panier et paiement en ligne.</p>
+              <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="project-links">
+                <a href="#accueil" class="btn btn-small btn-primary">Voir le site</a>
+                <a href="#accueil" class="btn btn-small btn-outline">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="app">
+            <div class="project-thumb thumb-2"><span>Application</span></div>
+            <div class="project-body">
+              <h3>Application de gestion de tâches</h3>
+              <p>To-do list avec sauvegarde locale, filtres et mode sombre.</p>
+              <div class="project-tags"><span>JavaScript</span><span>LocalStorage</span></div>
+              <div class="project-links">
+                <a href="#accueil" class="btn btn-small btn-primary">Voir le site</a>
+                <a href="#accueil" class="btn btn-small btn-outline">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb thumb-3"><span>Site de formation</span></div>
+            <div class="project-body">
+              <h3>Formation de TRADING</h3>
+              <p>Site tellement simple pour les jeunes traders.</p>
+              <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+              <div class="project-links">
+                <a href="https://ict-trading-cours-complet.netlify.app/" target="_blank" rel="noopener" class="btn btn-small btn-primary">Voir le site</a>
+                <a href="https://ict-trading-cours-complet.netlify.app/" target="_blank" rel="noopener" class="btn btn-small btn-outline">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-thumb thumb-4"><span>Site web</span></div>
+            <div class="project-body">
+              <h3>Site d'idée de fructification d'argent</h3>
+              <p>Blog rapide et optimisé SEO avec simulation en temps réel.</p>
+              <div class="project-tags"><span>HTML</span><span>CSS</span><span>API</span></div>
+              <div class="project-links">
+                <a href="https://cashfructify.surge.sh/" target="_blank" rel="noopener" class="btn btn-small btn-primary">Voir le site</a>
+                <a href="https://cashfructify.surge.sh/" target="_blank" rel="noopener" class="btn btn-small btn-outline">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="app">
+            <div class="project-thumb thumb-5"><span>Dashboard</span></div>
+            <div class="project-body">
+              <h3>Tableau de bord météo</h3>
+              <p>Application météo consommant une API publique, graphiques animés.</p>
+              <div class="project-tags"><span>JavaScript</span><span>Fetch API</span><span>Chart.js</span></div>
+              <div class="project-links">
+                <a href="#accueil" class="btn btn-small btn-primary">Voir le site</a>
+                <a href="#accueil" class="btn btn-small btn-outline">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ui">
+            <div class="project-thumb thumb-6"><span>Design system</span></div>
+            <div class="project-body">
+              <h3>Design system pour une startup</h3>
+              <p>Bibliothèque de composants réutilisables et documentation.</p>
+              <div class="project-tags"><span>CSS</span><span>Composants</span></div>
+              <div class="project-links">
+                <a href="#accueil" class="btn btn-small btn-primary">Voir le site</a>
+                <a href="#accueil" class="btn btn-small btn-outline">Code source</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION PARCOURS ================= -->
+    <section class="section section-alt" id="parcours">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Parcours</span>
+          <h2 class="section-title">Expérience &amp; formation</h2>
+          <p class="section-sub">Mon chemin professionnel en un coup d'œil.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- MODIFIEZ ICI : votre parcours -->
+          <div class="timeline-item reveal">
+            <span class="timeline-date">2023 — Aujourd'hui</span>
+            <div class="timeline-card">
+              <h3>Développeur Full-stack Senior</h3>
+              <span class="timeline-place">Entreprise / Freelance</span>
+              <p>Conception d'interfaces pour des clients internationaux, mentorat de développeurs juniors.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-date">2021 — 2023</span>
+            <div class="timeline-card">
+              <h3>Développeur Frontend et Backend</h3>
+              <span class="timeline-place">Agence web</span>
+              <p>Développement de sites vitrines et e-commerce, intégration de maquettes Figma.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-date">2020 — 2021</span>
+            <div class="timeline-card">
+              <h3>Développeur Junior</h3>
+              <span class="timeline-place">Startup</span>
+              <p>Premiers projets en production, apprentissage des bonnes pratiques et du travail en équipe.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <span class="timeline-date">2019 — 2020</span>
+            <div class="timeline-card">
+              <h3>Formation Développement Web</h3>
+              <span class="timeline-place">École / Formation en ligne</span>
+              <p>HTML, CSS, JavaScript, Git et méthodologies agiles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Services</span>
+          <h2 class="section-title">Ce que je peux faire pour vous</h2>
+          <p class="section-sub">Des prestations claires, du brief à la mise en ligne.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="service-icon">🌐</div>
+            <h3>Création de site web</h3>
+            <p>Sites vitrines et e-commerce sur mesure, rapides et optimisés pour le référencement.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">📲</div>
+            <h3>Création d'application mobile</h3>
+            <p>Application mobile &amp; IOS, totalement native sur mesure, rapides et optimisés pour le référencement.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🎨</div>
+            <h3>Intégration UI / UX</h3>
+            <p>Transformation de vos maquettes Figma en interfaces fidèles, animées et accessibles.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">⚡</div>
+            <h3>Optimisation &amp; performance</h3>
+            <p>Audit et amélioration des performances : vitesse de chargement, Core Web Vitals, SEO.</p>
+          </div>
+          <div class="service-card reveal">
+            <div class="service-icon">🛠️</div>
+            <h3>Maintenance &amp; support</h3>
+            <p>Mises à jour, corrections et évolutions continues de votre site existant.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION TÉMOIGNAGES ================= -->
+    <section class="section section-alt" id="temoignages">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Témoignages</span>
+          <h2 class="section-title">Ce que disent mes clients</h2>
+          <p class="section-sub">La confiance de mes clients est ma meilleure récompense.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- MODIFIEZ ICI : vos témoignages -->
+          <blockquote class="testimonial-card reveal">
+            <p>« Travail sérieux et livré dans les délais. Notre site est devenu beaucoup plus rapide et nos ventes en ligne ont augmenté. »</p>
+            <footer><strong>Nom du client</strong><span>Responsable, Boutique locale</span></footer>
+          </blockquote>
+          <blockquote class="testimonial-card reveal">
+            <p>« Excellente communication tout au long du projet. Les maquettes ont été respectées au pixel près. Je recommande vivement. »</p>
+            <footer><strong>Nom du client</strong><span>Chef de projet, Startup</span></footer>
+          </blockquote>
+          <blockquote class="testimonial-card reveal">
+            <p>« Un développeur à l'écoute, qui propose des solutions concrètes et explique simplement les choix techniques. »</p>
+            <footer><strong>Nom du client</strong><span>Dirigeant, PME</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Contact</span>
+          <h2 class="section-title">Travaillons ensemble</h2>
+          <p class="section-sub">Un projet ? Une question ? Écrivez-moi, je réponds sous 24 h.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-infos reveal">
+            <div class="contact-item">
+              <strong>📧 Email</strong>
+              <a href="mailto:heritianafanantenana093@gmail.com">heritianafanantenana093@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <strong>📍 Localisation</strong>
+              <span>Antananarivo, Madagascar</span>
+            </div>
+            <div class="contact-item">
+              <strong>🕒 Disponibilité</strong>
+              <span>Lun – Ven, 9 h – 18 h</span>
+            </div>
+            <div class="contact-item">
+              <strong>💼 Réseaux</strong>
+              <span>GitHub · LinkedIn</span>
+            </div>
+          </div>
+
+          <!-- Formulaire 100 % HTML/CSS : validation native du navigateur
+               (required, type=email, minlength) et envoi via mailto -->
+          <form class="contact-form reveal" action="mailto:heritianafanantenana093@gmail.com" method="POST" enctype="text/plain">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nom</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom" minlength="2" maxlength="60" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Sujet</label>
+              <input type="text" id="subject" name="subject" placeholder="Ex : Création d'un site vitrine">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet..." minlength="10" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Envoyer le message</button>
+            <p class="form-success">💡 Ce formulaire ouvre votre logiciel de messagerie (Gmail, Outlook…) : vérifiez le message puis cliquez sur « Envoyer ». Vous pouvez aussi écrire directement à heritianafanantenana093@gmail.com.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#accueil" class="logo">Fanantenana<span>.</span></a>
+      <p>© 2026 H. Fanantenana — Patience - Discipline - Analyse.</p>
+      <p class="footer-note">Conçu et développé avec HTML &amp; CSS uniquement — sans JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut : simple lien d'ancre, aucun JavaScript -->
+  <a href="#accueil" class="to-top" aria-label="Retour en haut">↑</a>
+
+</body>
+</html>
